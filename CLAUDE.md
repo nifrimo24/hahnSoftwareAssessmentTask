@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 # Build entire solution
 dotnet build
 
-# Run the Web API (development)
+# Run the Web API (development) — port 5191
 dotnet run --project Web.API
 
 # Run the Worker Service
@@ -25,10 +25,10 @@ Migrations are auto-applied on startup when `ASPNETCORE_ENVIRONMENT=Development`
 
 ## Architecture
 
-This is a .NET 9 solution using Clean Architecture with CQRS (via MediatR). It consists of two runnable services:
+This is a .NET 9 solution using Clean Architecture with CQRS (via MediatR). It consists of two independently runnable services:
 
-- **Web.API** — ASP.NET Core Minimal API exposing REST endpoints
-- **WorkerServiceJobVacancyCompany** — .NET Worker Service that fetches remote job listings every 5 minutes (Hangfire cron) from the Jobicy API and POSTs them to the Web.API `/upsert` endpoint
+- **Web.API** — ASP.NET Core Minimal API exposing REST endpoints on `http://localhost:5191`
+- **WorkerServiceJobVacancyCompany** — .NET Worker Service that fetches remote job listings every 5 minutes from the Jobicy API (`https://jobicy.com/api/v2/remote-jobs?count=50&geo=latam`) and POSTs them to the Web.API `/upsert` endpoint
 
 ### Layer Dependencies
 
@@ -42,36 +42,54 @@ Domain (no project dependencies)
 
 ### Domain Layer (`Domain/`)
 
-Contains `Company` and `JobVacancy` entities, both inheriting from `AggregateRoot`. The `AggregateRoot` base class collects domain events (`DomainEvent` records implementing `INotification`) that are published by `ApplicationDbContext.SaveChangesAsync` via MediatR. Repository interfaces (`ICompanyRepository`, `IJobVacancyRepository`) and `IUnitOfWork` are defined here.
+`Company` and `JobVacancy` entities inherit from `AggregateRoot`. The `AggregateRoot` base class collects domain events (`DomainEvent` records implementing `INotification`) that are published by `ApplicationDbContext.SaveChangesAsync` via MediatR **after** the DB save completes. Repository interfaces (`ICompanyRepository`, `IJobVacancyRepository`) and `IUnitOfWork` are defined here.
 
 ### Application Layer (`Application/`)
 
-CQRS handlers using MediatR. Command handlers are `internal` classes. FluentValidation validators are registered alongside handlers via `DependencyInjection.cs`. All request/response types live in the same folder as their handler.
+CQRS handlers using MediatR. All request/response types are co-located in the same folder as their handler. Key operations:
 
-Key operations:
 - `CreateCompanyCommand` / `UpdateCompanyCommand`
 - `CreateJobVacancyCommand` / `UpdateJobVacancyCommand`
-- `UpsertJobVacanciesCompaniesCommand` — bulk upsert: for each item, checks company existence by name, creates or updates company, then creates or updates job vacancy by `ApiId`
+- `UpsertJobVacanciesCompaniesCommand` — bulk upsert: for each item, checks company by name → create or update company → check job vacancy by `ApiId` → create or update vacancy. Internally dispatches sub-commands via `ISender`.
 - `GetAllJobVacanciesQuery` — returns job vacancies with joined company data
+
+FluentValidation validators are auto-registered from the assembly via `DependencyInjection.cs`.
 
 ### Infrastructure Layer (`Infrastructure/`)
 
-`ApplicationDbContext` implements both `IApplicationDbContext` and `IUnitOfWork`. Entity configurations are in `Persistence/Configuration/` using EF Core Fluent API. Repositories are scoped services.
+`ApplicationDbContext` implements both `IApplicationDbContext` and `IUnitOfWork`. EF configurations are in `Persistence/Configuration/` using Fluent API. Repositories are scoped services.
 
 ### Web.API Layer (`Web.API/`)
 
-Minimal API — no controllers. Endpoints are registered in `Extensions/`. Available routes:
+Minimal API — no controllers. All endpoints are defined directly in `Program.cs`, grouped with `#region` blocks:
+
 - `POST /companies`, `PUT /companies`
 - `POST /job-vacancies`, `PUT /job-vacancies`, `GET /job-vacancies`
-- `POST /upsert` — bulk upsert used by the worker service
+- `POST /upsert` — bulk upsert consumed by the worker service
 
 ### Worker Service (`WorkerServiceJobVacancyCompany/`)
 
-Has its own DI setup and domain DTOs independent of the main solution layers. Uses Hangfire with SQL Server storage. Logs upsert responses to `D:\JobVacancyCompany_Upsert\`.
+Completely isolated from the main solution layers — has its own DI setup, domain DTOs, and no project references to `Application`, `Domain`, or `Infrastructure`. Uses Hangfire with SQL Server storage and a recurring job every 5 minutes (`*/5 * * * *`). Logs upsert responses as JSON files to `D:\JobVacancyCompany_Upsert\`.
 
 ## Database
 
-SQL Server. Connection string in `Web.API/appsettings.Development.json`:
+SQL Server. Both services connect to the same database using the connection string key `SqlServer`, configured independently in each service's own `appsettings.json`.
+
 - Server: `localhost`, Database: `testDB`, User: `sa`
 
-The worker service also requires a Hangfire SQL Server connection configured in its own `appsettings.json`.
+## Team Conventions
+
+- **Command handlers are `internal`**, not `public`. Only the command/query records are public.
+- **CQRS types are co-located**: command, handler, and request/response records all live in the same folder (e.g., `Application/JobVacancies/Create/`).
+- **Domain entity identity fields use `private set`** (`Id`, `CompanyName`). Mutable attributes use `public set`.
+- **Endpoint grouping**: Minimal API endpoints in `Program.cs` are separated using `#region` / `#endregion` blocks by entity.
+- **Worker is fully decoupled**: do not add project references from `WorkerServiceJobVacancyCompany` to `Application`, `Domain`, or `Infrastructure`. Communication is HTTP only.
+
+## Gotchas
+
+- **`D:\JobVacancyCompany_Upsert\` must exist** on disk before running the worker service. It does not create the directory automatically — the service will throw if it's missing.
+- **Worker depends on Web.API running first.** The worker hardcodes `http://localhost:5191/upsert`. Start Web.API before the worker, or the upsert calls will fail silently (status logged to file, no exception bubbles up).
+- **Domain events publish after save.** `ApplicationDbContext.SaveChangesAsync` saves to DB first, then publishes events. Event handlers cannot roll back the transaction.
+- **`AddPersistance` is a known typo** (missing an 's') in `Infrastructure/DependencyInjection.cs`. Do not rename it without updating the caller in `AddInfrastructure`.
+- **`WeatherForecast` record in `Program.cs`** is unused scaffolding left over from the project template. It is safe to delete.
+- **Hangfire requires its own schema** in SQL Server. On first run, Hangfire auto-creates its tables in the `testDB` database. If the DB doesn't exist yet, run Web.API first (it applies EF migrations) before starting the worker.
