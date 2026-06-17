@@ -1,0 +1,70 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Disco D\\hahnSoftwareAssessmentTask\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{21C5CC58-9184-4761-A0F3-BC3CA64E9DC7}|Sesion1{21C5CC58-9184-4761-A0F3-BC3CA64E9DC7}|C:\\Disco D\\hahnSoftwareAssessmentTask\\Claude.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{21C5CC58-9184-4761-A0F3-BC3CA64E9DC7}|Sesion1{21C5CC58-9184-4761-A0F3-BC3CA64E9DC7}|solutionrelative:Claude.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{51B0007D-3788-458C-832A-19FD0BA3B135}|Domain\\Domain.csproj|c:\\disco d\\hahnsoftwareassessmenttask\\domain\\companies\\fgdfg\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{51B0007D-3788-458C-832A-19FD0BA3B135}|Domain\\Domain.csproj|solutionrelative:domain\\companies\\fgdfg\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{51B0007D-3788-458C-832A-19FD0BA3B135}|Domain\\Domain.csproj|c:\\disco d\\hahnsoftwareassessmenttask\\domain\\domain.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{51B0007D-3788-458C-832A-19FD0BA3B135}|Domain\\Domain.csproj|solutionrelative:domain\\domain.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Class1.cs",
+              "DocumentMoniker": "C:\\Disco D\\hahnSoftwareAssessmentTask\\Domain\\Companies\\fgdfg\\Class1.cs",
+              "RelativeDocumentMoniker": "Domain\\Companies\\fgdfg\\Class1.cs",
+              "ToolTip": "C:\\Disco D\\hahnSoftwareAssessmentTask\\Domain\\Companies\\fgdfg\\Class1.cs",
+              "RelativeToolTip": "Domain\\Companies\\fgdfg\\Class1.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-17T01:28:36.562Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Domain.csproj",
+              "DocumentMoniker": "C:\\Disco D\\hahnSoftwareAssessmentTask\\Domain\\Domain.csproj",
+              "RelativeDocumentMoniker": "Domain\\Domain.csproj",
+              "ToolTip": "C:\\Disco D\\hahnSoftwareAssessmentTask\\Domain\\Domain.csproj",
+              "RelativeToolTip": "Domain\\Domain.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-06-17T01:25:42.74Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Claude.md",
+              "DocumentMoniker": "C:\\Disco D\\hahnSoftwareAssessmentTask\\CLAUDE.md",
+              "RelativeDocumentMoniker": "CLAUDE.md",
+              "ToolTip": "C:\\Disco D\\hahnSoftwareAssessmentTask\\CLAUDE.md",
+              "RelativeToolTip": "CLAUDE.md",
+              "ViewState": "AgIAAFkAAAAAAAAAAAAUwHAAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-06-17T01:13:59.812Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

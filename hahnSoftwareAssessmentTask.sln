@@ -1,5 +1,8 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35514.174 d17.12
+MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Domain", "Domain\Domain.csproj", "{51B0007D-3788-458C-832A-19FD0BA3B135}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Infrastructure", "Infrastructure\Infrastructure.csproj", "{97C71484-EE12-412E-B2AB-CCB6E292A033}"
@@ -9,6 +12,11 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Web.API", "Web.API\Web.API.csproj", "{56D9C407-319F-4B63-82B5-1955DDD5422B}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WorkerServiceJobVacancyCompany", "WorkerServiceJobVacancyCompany\WorkerServiceJobVacancyCompany.csproj", "{04DC0FD0-E470-4179-AE2A-7F1F3E2DCFD7}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Sesion1", "Sesion1", "{21C5CC58-9184-4761-A0F3-BC3CA64E9DC7}"
+	ProjectSection(SolutionItems) = preProject
+		Claude.md = Claude.md
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -36,5 +44,8 @@ Global
 		{04DC0FD0-E470-4179-AE2A-7F1F3E2DCFD7}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{04DC0FD0-E470-4179-AE2A-7F1F3E2DCFD7}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{04DC0FD0-E470-4179-AE2A-7F1F3E2DCFD7}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
 	EndGlobalSection
 EndGlobal
