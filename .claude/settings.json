@@ -1,0 +1,30 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$json = [Console]::In.ReadToEnd() | ConvertFrom-Json; $file = $json.tool_input.file_path; if ($file -notmatch '\\.(cs|csproj|sln)$') { exit 0 }; $result = (dotnet build 2>$null | Out-String).Trim(); $ctx = if ($LASTEXITCODE -eq 0) { 'BUILD SUCCEEDED: ' + $result } else { 'BUILD FAILED: ' + $result }; Write-Output (@{ hookSpecificOutput = @{ hookEventName = 'PostToolUse'; additionalContext = $ctx } } | ConvertTo-Json -Compress -Depth 3)",
+            "shell": "powershell",
+            "timeout": 120,
+            "statusMessage": "Running dotnet build..."
+          }
+        ]
+      }
+    ]
+  },
+  "mcpServers": {
+    "github": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "<YOUR_GITHUB_TOKEN>"
+      }
+    }
+  }
+}
